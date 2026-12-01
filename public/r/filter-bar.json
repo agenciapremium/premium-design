@@ -8,22 +8,22 @@
     "motion@^12.42.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/busca-filtro-url.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/button.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/date-picker.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/filtros-ativos.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/filtros-persistencia.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/input.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/motion.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/pilula.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/popover-pos.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/tooltip.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/use-busca-local.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/use-filtros-persistidos.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/use-set-params.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/view-transition.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/views-salvas.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/views-salvas-menu.json"
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/busca-filtro-url.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/button.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/date-picker.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/filtros-ativos.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/filtros-persistencia.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/input.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/motion.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/pilula.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/popover-pos.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/tooltip.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/use-busca-local.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/use-filtros-persistidos.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/use-set-params.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/view-transition.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/views-salvas.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/views-salvas-menu.json"
   ],
   "files": [
     {
