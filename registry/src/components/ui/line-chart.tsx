@@ -54,6 +54,19 @@ function descricaoComLacunas(descricao: string, pontos: LineChartPonto[]) {
   return `${base}${separador}Sem dado em ${listaPtBr.format(vazios)}.`;
 }
 
+/**
+ * Região com rolagem horizontal só é focável quando a rolagem existe (axe
+ * `scrollable-region-focusable`): sem rolagem não há parada de Tab inútil.
+ */
+export function propsRegiaoRolavel(rola: boolean, rotulo: string) {
+  return rola
+    ? ({ tabIndex: 0, role: "region", "aria-label": rotulo } as const)
+    : ({} as const);
+}
+
+const FOCO_REGIAO =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow-50)]";
+
 export function LineChart({
   pontos,
   descricao,
@@ -64,6 +77,7 @@ export function LineChart({
   const minimo = Math.max(480, Math.min(pontos.length, PONTOS_LARGURA_CHEIA) * 56);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [largura, setLargura] = useState(minimo);
+  const [rola, setRola] = useState(false);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -71,7 +85,10 @@ export function LineChart({
     if (!el) return;
     const observer = new ResizeObserver(([entrada]) => {
       const w = Math.floor(entrada.contentRect.width);
-      if (w > 0) setLargura(Math.max(minimo, w));
+      if (w > 0) {
+        setLargura(Math.max(minimo, w));
+        setRola(w < minimo);
+      }
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -120,7 +137,11 @@ export function LineChart({
 
   return (
     <figure className="m-0">
-      <div ref={wrapRef} className="overflow-x-auto">
+      <div
+        ref={wrapRef}
+        className={`overflow-x-auto ${FOCO_REGIAO}`}
+        {...propsRegiaoRolavel(rola, rotuloAcessivel)}
+      >
         <svg
           role="img"
           aria-label={rotuloAcessivel}

@@ -55,18 +55,35 @@ interface BarChartProps {
   formatarValor?: (valor: number) => string;
 }
 
+/**
+ * Região com rolagem horizontal só é focável quando a rolagem existe (axe
+ * `scrollable-region-focusable`): sem rolagem não há parada de Tab inútil.
+ */
+export function propsRegiaoRolavel(rola: boolean, rotulo: string) {
+  return rola
+    ? ({ tabIndex: 0, role: "region", "aria-label": rotulo } as const)
+    : ({} as const);
+}
+
+const FOCO_REGIAO =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow-50)]";
+
 export function BarChart({ categorias, series, linha, marco, descricao, altura = 220, formatarValor = moedaCompacta }: BarChartProps) {
   const formatar = formatarValor;
   const minimo = Math.max(480, categorias.length * 72);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [largura, setLargura] = useState(minimo);
+  const [rola, setRola] = useState(false);
 
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
     const observer = new ResizeObserver(([entrada]) => {
       const w = Math.floor(entrada.contentRect.width);
-      if (w > 0) setLargura(Math.max(minimo, w));
+      if (w > 0) {
+        setLargura(Math.max(minimo, w));
+        setRola(w < minimo);
+      }
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -90,7 +107,11 @@ export function BarChart({ categorias, series, linha, marco, descricao, altura =
 
   return (
     <figure className="m-0">
-      <div ref={wrapRef} className="overflow-x-auto">
+      <div
+        ref={wrapRef}
+        className={`overflow-x-auto ${FOCO_REGIAO}`}
+        {...propsRegiaoRolavel(rola, descricao)}
+      >
         <svg
           role="img"
           aria-label={descricao}
