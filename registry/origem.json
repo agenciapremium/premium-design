@@ -1,6 +1,6 @@
 {
   "$comentario": "Gerado por scripts/sincronizar-catalogo.mjs. Não edite à mão: rode npm run catalogo:sincronizar. tasksCommit é o HEAD do Tasks na sincronização; arquivos guarda o sha256 de cada arquivo copiado do Tasks, e ajustes, o de cada arquivo que sai de ajustes/.",
-  "tasksCommit": "75cfaf6b380ad885606fd4240ce26740727cd887",
+  "tasksCommit": "4e35978af5c5b04248c138a10d8485f73570a3d1",
   "arquivos": {
     "src/lib/utils.ts": "83992dd448148e9b822345f7a402102a16737fb1d1d1557f9a35c46464b23732",
     "src/lib/format.ts": "69dd6f3ac9493cc18f884a135f3bb272b0f23dc11fff267d1c9ed26494b7226f",
@@ -19,7 +19,7 @@
     "src/lib/hooks/use-set-params.ts": "bf4771ff2264f590e965115932d1fbaca2fc64b17f36cd947e02146ee4643af4",
     "src/components/ui/accordion.tsx": "5c4f90b15b810e69a739a5acd3124713f7ab38dce990bbe6dec1d6310d4d2c1a",
     "src/components/ui/autosave-bar.tsx": "e43d0cc43656afc76bc3694e320ed62ad4172dc76546deaf144b091a996661c5",
-    "src/components/ui/bar-chart.tsx": "3e0457a11c499d771398d0ce13659570df7875a2e7f1693b570b09b665651605",
+    "src/components/ui/bar-chart.tsx": "1eb8a0a429a3ca56cf7fb1c6c13201c29a2eb52cc32162c722d327a455acab65",
     "src/components/ui/barra-progresso.tsx": "0c921eb8c83452ed87be90d2097e7b99bf0661ccefed3feae679e4516e44457f",
     "src/components/ui/botao-lido.tsx": "badf521fdc89f1f4e6237709edadf8b233de289ef12c548ac8d7a9cdf16f4731",
     "src/components/ui/breadcrumb.tsx": "02c2fd5c5abd43011270fb5f93ebe0960fa9a929c67cf7f06c0da9bc506c5707",
@@ -36,7 +36,7 @@
     "src/components/ui/expansivel.tsx": "1c9ca9882ff03566b3a4b8f20f5497fb75486464bf4ba0ce48703cdf6c69c741",
     "src/components/ui/fab.tsx": "d7242355ad3fd9f503ea36c9316878e1d9791d84c36e12b4a733c4e7e5526e6e",
     "src/components/ui/grupo-prazo.tsx": "dee8535524c188cbdcb24c3fb76893c1d842528444f181fd21aa1f488370c7a1",
-    "src/components/ui/line-chart.tsx": "38a54b4124fcd4f224cc5255cf560d514f440a1a21d592405be84287830feb15",
+    "src/components/ui/line-chart.tsx": "bf2297a807d0c2add0f023da4f97a671153a0c2e0cabd7fc60348f7f915ebb2b",
     "src/components/ui/motion-provider.tsx": "e5de436958f577d6c291f82262b5fd1897daf76a6b992c1952efd29580b957ef",
     "src/components/ui/multi-select.tsx": "1cfca6b8a2b9052f0e32d1b508c33a3052c0fff1ba62829071ea6231c7f51ae8",
     "src/components/ui/pagination.tsx": "56ceaffe2845dd66f1ba1052539ad7021ad8e9a04947ab605c28755892f387b5",

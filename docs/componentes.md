@@ -19,7 +19,7 @@ Convenções comuns a todos:
 Desde a premium-design **v0.24.0**, as peças desta página que não dependem do domínio do Tasks são copiáveis por um comando, no formato de registry do shadcn. **Sistema novo nunca reescreve componente do catálogo: copia pelo comando.** A peça chega byte a byte igual ao arquivo do Tasks (ou, desde a v0.27.0, ao ajuste dela ao padrão estrito dos sistemas, em `ajustes/`), com as peças e funções de apoio de que depende e os pacotes npm declarados. Desde a v0.25.0, a peça base (tokens, tema, base, motion e os padrões de CSS que as peças usam) não vem junto: o sistema importa os tokens do pacote `@agenciapremium/premium-design` ou copia a `premium-base` uma vez, antes da primeira peça.
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.28.1/public/r/filter-bar.json
+npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/filter-bar.json
 # ou, com "@premium" em "registries" no components.json do sistema:
 npx shadcn@latest add @premium/filter-bar
 ```
@@ -907,7 +907,7 @@ Barras agrupadas em SVG próprio (sem lib), com linha sobreposta opcional de esc
 | `descricao` | `string` | `aria-label` + `<title>` |
 | `altura` | `number` | default 220 |
 
-Largura acompanha o container (ResizeObserver); abaixo do mínimo legível (`max(480, categorias × 72)`), entra scroll horizontal. Grid `--premium-mist`, texto `--premium-gray`. **A tabela adjacente é a fonte completa dos dados** — o gráfico é resumo visual, nunca a única fonte.
+Largura acompanha o container (ResizeObserver); abaixo do mínimo legível (`max(480, categorias × 72)`), entra scroll horizontal. **Rolagem acessível**: quando o container rola na horizontal (largura medida < mínimo, p.ex. 375 px), ele vira `role="region"` focável (`tabIndex=0`) com `aria-label` = a descrição acessível (no `LineChart`, com os pontos sem dado) e anel de foco `--yellow-50`; sem rolagem não há parada de Tab (axe `scrollable-region-focusable`). Grid `--premium-mist`, texto `--premium-gray`. **A tabela adjacente é a fonte completa dos dados** — o gráfico é resumo visual, nunca a única fonte.
 
 ## PieChart — `pie-chart.tsx`
 
@@ -915,7 +915,10 @@ Pizza/rosca em SVG próprio com furo central exibindo o total; retorna `null` co
 
 ## LineChart — `line-chart.tsx`
 
-Gráfico de linha em SVG próprio para **séries temporais** (ex.: throughput) — mesmo padrão dos outros charts: largura via ResizeObserver com scroll abaixo do mínimo (`max(480, pontos × 56)`), `role="img"` + descrição, cores/grade só por token (linha em `--premium-ink`). Props: `pontos: { label, valor }[]`, `descricao`, `altura` (220), `formatarValor` (default inteiro). Entrada: a linha se **traça** (`pathLength`) e os pontos surgem depois; durações zeradas sob reduced-motion. Tooltips (`<title>`) e tabela adjacente são a fonte completa.
+Gráfico de linha em SVG próprio para **séries temporais** (ex.: throughput) — mesmo padrão dos outros charts: largura via ResizeObserver com scroll abaixo do mínimo (`max(480, min(pontos, 12) × 56)`), `role="img"` + descrição, cores/grade só por token (linha em `--premium-ink`). Props: `pontos: { label, valor: number | null }[]`, `descricao`, `altura` (220), `formatarValor` (default inteiro). Entrada: a linha se **traça** (`pathLength`) e os pontos surgem depois; durações zeradas sob reduced-motion. Tooltips (`<title>`) e tabela adjacente são a fonte completa. **Rolagem acessível**: quando o container rola na horizontal (largura medida < mínimo, p.ex. 375 px), ele vira `role="region"` focável (`tabIndex=0`) com `aria-label` = a descrição acessível (no `LineChart`, com os pontos sem dado) e anel de foco `--yellow-50`; sem rolagem não há parada de Tab (axe `scrollable-region-focusable`).
+
+- **Lacuna (`valor: null`)**: ponto sem dado, nunca zero. A linha se interrompe ali (trecho isolado de um ponto fica só como ponto), a fatia do eixo vira uma faixa em `--premium-bone` com tooltip "<rótulo>: sem dado", o eixo Y considera só os valores presentes e a descrição acessível ganha "Sem dado em 4/11, 5/11 e 9/11." ao fim.
+- **Séries longas**: acima de 12 pontos a largura mínima para de crescer (672 px) e os rótulos do eixo X são espaçados para caber ≥ 46 px cada, com o primeiro e o último visíveis; todos os pontos mantêm o tooltip. Até 12 pontos e sem `null`, o desenho é o mesmo de antes (change qg-insights).
 
 ## BarraProgresso — `barra-progresso.tsx`
 

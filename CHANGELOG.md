@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.29.0 · 2026-12-01
+
+O `LineChart` aceita dia sem dado e não força largura em séries longas. Pedido do dono na aprovação do mockup da aba Insights do QG do Tasks (change `qg-insights`, decisão 1 da Validação visual, 01/12/2026). Nenhum token mudou e nenhuma prop foi criada ou removida.
+
+- **Lacuna (`line-chart.tsx`; `docs/componentes.md` §LineChart).** `LineChartPonto.valor` passa a ser `number | null`. `null` é dia sem dado, nunca zero: a linha se interrompe ali, a fatia do eixo vira uma faixa em `--premium-bone` com tooltip "<rótulo>: sem dado", o eixo Y considera só os valores presentes e a descrição acessível termina com "Sem dado em 4/11, 5/11 e 9/11.". Quem lê `valor` como `number` ao copiar a peça nova passa a ver o erro de tipo.
+- **Séries longas.** A largura mínima passa a ser `max(480, min(pontos, 12) × 56)`, então para de crescer em 672 px acima de 12 pontos, e os rótulos do eixo X são espaçados para caber pelo menos 46 px cada, com o primeiro e o último sempre visíveis. Todos os pontos mantêm o tooltip.
+- **Compatibilidade.** Até 12 pontos e sem `null`, o HTML gerado é idêntico ao da v0.28.1 (conferido byte a byte de 1 a 12 pontos, em duas alturas).
+- **Prova (no Tasks, `df7d8798` e `4e35978a`):** 21 testes do LineChart e do BarChart renderizados com `renderToStaticMarkup` (lacunas, rótulos do eixo X e região de rolagem focável só quando há rolagem) e a guarda do catálogo passam; `tsc` e `eslint` sem erro.
+- **Rolagem acessível (`line-chart.tsx`, `bar-chart.tsx`; `docs/componentes.md`).** O contêiner com rolagem horizontal passa a ser `role="region"` focável (`tabIndex=0`) com `aria-label` da descrição do gráfico e anel de foco `--yellow-50`, só quando há rolagem (largura medida abaixo do mínimo, como a 375 px); sem rolagem não há parada de Tab. Corrige o axe `scrollable-region-focusable`. Nenhuma prop nova; sai `propsRegiaoRolavel` como export auxiliar das duas peças.
+- **Catálogo ressincronizado**, com as URLs das dependências fixadas na `v0.29.0`.
+- **README, `AGENTS.md` (regra 6) e `docs/componentes.md`:** os comandos e o `components.json` apontam para a `v0.29.0`.
+- **`package.json`**: `version` 0.29.0.
+
 ## v0.28.1 · 2026-11-19
 
 Duas correções na barra compacta da `FilterBar`, achadas ao aplicar a v0.28.0 no premium-leads. Nenhum token mudou e nenhuma prop foi criada ou removida.
