@@ -53,7 +53,7 @@ focus-visible: ring 2px var(--yellow) ou shadow 0 0 0 2px var(--yellow-50)
 | Tecla | Comportamento |
 |---|---|
 | `Tab` / `Shift+Tab` | Percorre na ordem do DOM (FAB, dial, formulários) |
-| `Enter` | Confirma diálogo (`ConfirmDialog`); ativa linha de tabela; envia formulário. `Enter`/`Espaço` abrem Select e MultiSelect |
+| `Enter` | Confirma diálogo (`ConfirmDialog`), menos com o foco em outro botão dele, que é ativado; ativa linha de tabela; envia formulário. `Enter`/`Espaço` abrem Select e MultiSelect |
 | `Esc` | Fecha slide-over (apenas o painel do **topo** da pilha), diálogo, popover, dropdown, lightbox, dial do FAB, MultiSelect e seletor de emoji |
 | `↑` / `↓` | Navegam itens do dial do FAB, do dropdown de menções, das opções do Select e dos resultados da busca global; `↓` num segmento do DatePicker abre o calendário |
 | `←` / `→` | Navegam materiais no lightbox |
