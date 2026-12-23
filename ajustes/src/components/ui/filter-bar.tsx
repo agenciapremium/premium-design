@@ -94,7 +94,9 @@ interface FilterBarProps {
 
 /** Rolagem horizontal dos filtros no computador, com a barra de rolagem escondida. */
 const ROLAGEM_NO_COMPUTADOR =
-  "md:min-w-0 md:flex-1 md:overflow-x-auto md:[scrollbar-width:none] md:[-ms-overflow-style:none] md:[&::-webkit-scrollbar]:hidden";
+  // `py-1` com `-my-1`: a rolagem recorta também na vertical, e o alvo de 40px do `X` do
+  // período e o anel de foco passam dos 36px da pílula.
+  "md:-my-1 md:min-w-0 md:flex-1 md:overflow-x-auto md:py-1 md:[scrollbar-width:none] md:[-ms-overflow-style:none] md:[&::-webkit-scrollbar]:hidden";
 
 // Classes de chip, menu e item de seleção: fonte única em `pilula.tsx`
 // (padrão "Pílula de ação e de seleção", premium-design v0.10.0).

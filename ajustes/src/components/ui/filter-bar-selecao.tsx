@@ -1,138 +1,31 @@
 "use client";
 
-import { useState, type ReactNode, type RefObject } from "react";
-import { Check, Search } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SingleSelectItem, useDropdownPortal } from "@/components/ui/pilula";
-import {
-  comDependentes,
-  filtrarOpcoes,
-  mostrarBuscaPara,
-  type FilterConfig,
-  type PropsControleFiltro,
-} from "@/components/ui/filter-bar-config";
-import { GatilhoFiltro, PainelFiltro } from "@/components/ui/filter-bar-painel";
-
-// Campo de busca reusado pelos dropdowns de select/multiselect (foco visível,
-// teclado e tokens semânticos claro/escuro).
-function OpcoesBusca({
-  value,
-  onChange,
-  label,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  label: string;
-}) {
-  return (
-    <div className="relative mb-1">
-      <Search
-        size={14}
-        className="absolute top-1/2 left-2 -translate-y-1/2 text-[var(--premium-gray)]"
-      />
-      <input
-        type="text"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => e.stopPropagation()}
-        placeholder="Buscar..."
-        aria-label={`Buscar em ${label}`}
-        autoFocus
-        className="w-full rounded-[var(--r-sm)] border border-[var(--premium-mist)] bg-[var(--premium-paper)] py-[6px] pr-2 pl-7 text-[13px] text-[var(--premium-ink)] focus:border-[var(--premium-ink)] focus:shadow-[0_0_0_2px_var(--yellow-50)] focus:outline-none"
-      />
-    </div>
-  );
-}
-
-/**
- * Painel dos filtros de seleção: a busca (listas longas), as opções e o
- * "Nenhum resultado." quando a busca não acha nada. Filho de `listbox` só pode
- * ser opção (axe `aria-required-children`): por isso o `listbox` é a lista, e a
- * busca e o aviso ficam fora dela, como no `Select`.
- */
-function PainelOpcoes({
-  filter,
-  aberto,
-  rect,
-  panelRef,
-  busca,
-  onBusca,
-  vazio,
-  multiselecionavel,
-  children,
-}: {
-  filter: FilterConfig;
-  aberto: boolean;
-  rect: DOMRect | null;
-  panelRef: RefObject<HTMLDivElement | null>;
-  busca: string;
-  onBusca: (termo: string) => void;
-  vazio: boolean;
-  multiselecionavel?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <PainelFiltro aberto={aberto} rect={rect} panelRef={panelRef} largura={220} altura={320}>
-      {mostrarBuscaPara(filter) && (
-        <OpcoesBusca value={busca} onChange={onBusca} label={filter.label} />
-      )}
-      <div role="listbox" aria-label={filter.label} aria-multiselectable={multiselecionavel}>
-        {children}
-      </div>
-      {vazio && (
-        <div className="py-4 text-center text-[13px] text-[var(--premium-gray)]">
-          Nenhum resultado.
-        </div>
-      )}
-    </PainelFiltro>
-  );
-}
-
-/**
- * Estado comum dos filtros de seleção: o menu em portal, a busca e as opções
- * visíveis, e as props do gatilho e do painel. Abrir limpa a busca.
- */
-function useMenuOpcoes(filter: FilterConfig) {
-  const [busca, setBusca] = useState("");
-  const { open, setOpen, rect, triggerRef, panelRef, abrir } = useDropdownPortal();
-  const visiveis = filtrarOpcoes(filter, busca);
-  return {
-    busca,
-    setBusca,
-    setOpen,
-    visiveis,
-    gatilho: {
-      triggerRef,
-      icone: filter.icon,
-      aberto: open,
-      popup: "listbox" as const,
-      onClick: () => {
-        setBusca("");
-        abrir();
-      },
-    },
-    painel: {
-      filter,
-      aberto: open,
-      rect,
-      panelRef,
-      busca,
-      onBusca: setBusca,
-      vazio: visiveis.length === 0,
-    },
-  };
-}
+import { neutraGenerica } from "@/lib/helpers/filtros-opcoes";
+import { SingleSelectItem } from "@/components/ui/pilula";
+import { comDependentes, type PropsControleFiltro } from "@/components/ui/filter-bar-config";
+import { PainelOpcoes, useMenuOpcoes } from "@/components/ui/filter-bar-opcoes";
+import { GatilhoFiltro } from "@/components/ui/filter-bar-painel";
 
 export function SingleSelectControl({ filter, searchParams, setParams }: PropsControleFiltro) {
-  const menu = useMenuOpcoes(filter);
   const value = searchParams.get(filter.key) ?? "";
+  const menu = useMenuOpcoes(filter, value ? [value] : []);
   const selectedLabel = filter.options?.find((o) => o.value === value)?.label;
   const valorCompacto = (value && selectedLabel) || (filter.placeholder ?? "Todos");
 
+  // Com escolha, a linha neutra genérica ("Todos") dá lugar ao "Limpar seleção". A que
+  // tem texto próprio ("Período anterior") é uma opção, e tocar nela já limpa.
+  const limpavel = Boolean(value) && neutraGenerica(filter);
+
   function escolher(v: string | null) {
     setParams(comDependentes(filter, v));
-    menu.setBusca("");
     menu.setOpen(false);
+  }
+
+  function limpar() {
+    escolher(null);
+    menu.gatilho.triggerRef.current?.focus();
   }
 
   return (
@@ -144,32 +37,38 @@ export function SingleSelectControl({ filter, searchParams, setParams }: PropsCo
         ativo={Boolean(value)}
         ariaLabel={`${filter.label}: ${valorCompacto}`}
       />
-      <PainelOpcoes {...menu.painel}>
-        {!menu.busca && (
-          <SingleSelectItem
-            checked={!value}
-            label={filter.placeholder ?? "Todos"}
-            onClick={() => escolher(null)}
-          />
-        )}
-        {menu.visiveis.map((o) => (
+      <PainelOpcoes
+        {...menu.painel}
+        onLimpar={limpavel ? limpar : undefined}
+        neutra={
+          !limpavel &&
+          !menu.busca && (
+            <SingleSelectItem
+              checked={!value}
+              label={filter.placeholder ?? "Todos"}
+              onClick={() => escolher(null)}
+            />
+          )
+        }
+        linha={(o, apoio) => (
           <SingleSelectItem
             key={o.value}
             checked={o.value === value}
             label={o.label}
+            apoio={apoio}
             onClick={() => escolher(o.value)}
           />
-        ))}
-      </PainelOpcoes>
+        )}
+      />
     </div>
   );
 }
 
 export function MultiSelectControl({ filter, searchParams, setParams }: PropsControleFiltro) {
-  const menu = useMenuOpcoes(filter);
   const raw = searchParams.get(filter.key);
   const selected = raw ? raw.split(",").filter(Boolean) : [];
   const active = selected.length > 0;
+  const menu = useMenuOpcoes(filter, selected);
   const rotulosEscolhidos = (filter.options ?? [])
     .filter((o) => selected.includes(o.value))
     .map((o) => o.label);
@@ -181,6 +80,16 @@ export function MultiSelectControl({ filter, searchParams, setParams }: PropsCon
       ? selected.filter((v) => v !== optValue)
       : [...selected, optValue];
     setParams(comDependentes(filter, next.length ? next.join(",") : null));
+  }
+
+  function limpar() {
+    setParams(comDependentes(filter, null));
+    menu.esvaziarTopo();
+    // O botão some com a escolha. Depois do render, porque a lista muda de ordem e o
+    // foco se perderia numa linha que troca de lugar.
+    requestAnimationFrame(() =>
+      menu.painel.panelRef.current?.querySelector<HTMLElement>('input, [role="option"]')?.focus(),
+    );
   }
 
   return (
@@ -204,8 +113,11 @@ export function MultiSelectControl({ filter, searchParams, setParams }: PropsCon
           )
         }
       />
-      <PainelOpcoes {...menu.painel} multiselecionavel>
-        {menu.visiveis.map((o) => {
+      <PainelOpcoes
+        {...menu.painel}
+        multiselecionavel
+        onLimpar={active ? limpar : undefined}
+        linha={(o, apoio) => {
           const checked = selected.includes(o.value);
           return (
             <button
@@ -226,11 +138,14 @@ export function MultiSelectControl({ filter, searchParams, setParams }: PropsCon
               >
                 {checked && <Check size={12} />}
               </span>
-              {o.label}
+              <span className="min-w-0 flex-1">{o.label}</span>
+              {apoio && (
+                <span className="shrink-0 text-[11px] text-[var(--premium-gray)]">{apoio}</span>
+              )}
             </button>
           );
-        })}
-      </PainelOpcoes>
+        }}
+      />
     </div>
   );
 }

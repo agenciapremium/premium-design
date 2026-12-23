@@ -378,6 +378,22 @@ da topbar. A linha pontilhada não é desenhada: a sidebar não tem divisória a
   foco visível). Grava `<key>De`/`<key>Ate` ao confirmar (Enter ou Aplicar), ao sair
   dos campos ou ao fechar pelo clique fora, nunca a cada tecla; `Esc` descarta.
   Valor fora de `min`..`max` vai para o limite, e "de" maior que "até" troca os dois.
+- **Ordem das opções** (v0.31.0): no filtro com campo de busca ou com divisão de
+  status, as escolhidas abrem a lista, seguidas de uma divisória. O lugar é decidido
+  ao abrir o painel (e refeito ao buscar ou limpar): marcar uma opção não a tira de
+  baixo do ponteiro. Lista curta de ordem fixa (Prioridade, Status) não muda.
+- **Ativos e depois inativos** (v0.31.0): em filtro de colaborador ou de cliente, a
+  tela informa `inativo` em cada opção, e o painel separa "Ativos" e "Inativos", cada
+  seção na ordem que a tela mandar (use a alfabética). Inativo nunca some do filtro. A
+  escolhida inativa que está no topo leva "Inativo" à direita. Em tela pública ou de
+  cliente externo, não envie o status: ele não deve saber que alguém da agência foi
+  desativado.
+- **Limpar um filtro só** (v0.31.0): todo filtro limpa a própria escolha sem mexer nos
+  outros. `select` e `multiselect` têm "Limpar seleção" no alto do painel quando há
+  escolha (alvo de 40px, 44px no celular, preso junto com a busca); o `daterange` tem um
+  `X` no fim da pílula. No `select`, ela entra no lugar da linha genérica ("Todos");
+  linha neutra com texto próprio ("Período anterior") é uma opção e continua. "Limpar
+  filtros" segue zerando a barra inteira.
 - Com `telaKey`, a zona de contexto **abre** com o menu **Views salvas** (§4.32), antes
   dos botões da tela: o recorte atual vira uma view nomeada, e a view padrão passa a
   abrir a tela quando a URL não traz filtros.

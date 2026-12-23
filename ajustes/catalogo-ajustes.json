@@ -176,11 +176,13 @@
         "src/components/ui/filter-bar-busca.tsx",
         "src/components/ui/filter-bar-faixa.tsx",
         "src/components/ui/filter-bar-selecao.tsx",
+        "src/components/ui/filter-bar-opcoes.tsx",
+        "src/components/ui/filter-bar-periodo.tsx",
         "src/components/ui/filter-bar-painel.tsx",
         "src/components/ui/filter-bar-compacta.tsx"
       ],
       "tasks": {
-        "src/components/ui/filter-bar.tsx": "709699b703a1c4a543ea28e8533b3f84d8e8ddcc71bfe39d61b5abfc591fc134"
+        "src/components/ui/filter-bar.tsx": "57414bf8731d9b6e581ed6a3790c6daec3f6c135b60415bc6ef364967a4b7886"
       }
     },
     {
@@ -226,7 +228,7 @@
         "src/components/ui/pilula-dropdown.tsx"
       ],
       "tasks": {
-        "src/components/ui/pilula.tsx": "6b6150126cb1c44d233e38b1dda4234d55dfb645c209274da7b5d70f62625290"
+        "src/components/ui/pilula.tsx": "6fcff22c68993f57bf444e67839758c398d2f55e2af420b88d079b9e0b7b6ca6"
       }
     },
     {

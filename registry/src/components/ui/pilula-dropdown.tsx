@@ -61,10 +61,13 @@ export function SingleSelectItem({
   label,
   onClick,
   contagem,
+  apoio,
 }: {
   checked: boolean;
   label: string;
   onClick: () => void;
+  /** Texto curto à direita (ex.: "Inativo"). */
+  apoio?: string;
   /** Número à direita (ex.: não lidas da categoria). Zero ou ausente não aparece. */
   contagem?: number;
 }) {
@@ -81,6 +84,9 @@ export function SingleSelectItem({
       )}
     >
       <span className="min-w-0 flex-1 truncate">{label}</span>
+      {apoio && (
+        <span className="shrink-0 text-[11px] font-normal text-[var(--premium-gray)]">{apoio}</span>
+      )}
       {contagem ? (
         <span className="shrink-0 text-[11px] font-bold text-[var(--premium-gray)] tabular-nums">
           {contagem}
