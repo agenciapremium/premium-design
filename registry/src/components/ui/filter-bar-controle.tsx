@@ -3,11 +3,20 @@
 import { cn } from "@/lib/utils";
 import { buscaLocal, chavesDaFaixa } from "@/lib/helpers/filtros-ativos";
 import { DatePicker } from "@/components/ui/date-picker";
+import { formatBR } from "@/components/ui/date-picker-datas";
 import { chipActive, chipBase, chipIdle, chipOn } from "@/components/ui/pilula";
 import type { EscreverParams, FilterConfig, ParamsDaUrl } from "@/components/ui/filter-bar-config";
 import { BuscaLocalControl, SearchFilterControl } from "@/components/ui/filter-bar-busca";
 import { FaixaFilterControl } from "@/components/ui/filter-bar-faixa";
 import { MultiSelectControl, SingleSelectControl } from "@/components/ui/filter-bar-selecao";
+
+/**
+ * Nome acessível de um dos botões do período. Contém o texto à vista (WCAG 2.5.3, "rótulo no
+ * nome"): sem data, "Período: Início"; com data, "Período: início 01/12/2026".
+ */
+function nomeDaData(rotulo: string, ponta: "Início" | "Fim", iso: string): string {
+  return `${rotulo}: ${iso ? `${ponta.toLowerCase()} ${formatBR(iso)}` : ponta}`;
+}
 
 /** Um filtro da barra: escolhe o controle pelo tipo. */
 export function FilterControl({
@@ -81,7 +90,7 @@ export function FilterControl({
           max={ate || undefined}
           onChange={(e) => setParams({ [chaveDe]: e.target.value || null })}
           placeholder="Início"
-          ariaLabel={`${filter.label}: data inicial`}
+          ariaLabel={nomeDaData(filter.label, "Início", de)}
         />
         <span className="text-[var(--premium-gray)]">–</span>
         <DatePicker
@@ -90,7 +99,7 @@ export function FilterControl({
           min={de || undefined}
           onChange={(e) => setParams({ [chaveAte]: e.target.value || null })}
           placeholder="Fim"
-          ariaLabel={`${filter.label}: data final`}
+          ariaLabel={nomeDaData(filter.label, "Fim", ate)}
         />
       </div>
     );

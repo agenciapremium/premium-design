@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.29.2 · 2026-12-23
+
+Três correções de acessibilidade e de teclado, achadas no premium-leads. Nenhum token mudou, nenhuma prop foi criada ou removida, e o único desenho que muda é o foco do `DatePicker`.
+
+- **Nome dos botões do período na `FilterBar` (`filter-bar-controle.tsx`; `docs/componentes.md` §FilterBar).** Os botões mostram "Início" e "Fim", ou a data escolhida, mas o nome acessível era "Período: data inicial" e "Período: data final", sem o texto à vista, e o axe reprovava a regra `label-content-name-mismatch` (WCAG 2.5.3) com o painel aberto no celular. Agora: "Período: Início" e "Período: Fim" sem data; "Período: início 01/12/2026" e "Período: fim 31/12/2026" com data. O nome não depende do tamanho da tela.
+  - **Para quem atualiza:** teste que procura "data inicial" ou "data final" passa a usar os nomes novos.
+- **Contorno único no `DatePicker`, variante `field` (`date-picker-segmentos.tsx`; `docs/acessibilidade.md` §Foco visível).** Os segmentos dia, mês e ano ganham `shadow-none`: o halo da regra global `:focus-visible` aparecia dentro da moldura que já desenha o foco. É o defeito registrado na v0.29.1.
+- **Enter em outro botão do `ConfirmDialog` não confirma (`confirm-dialog.tsx`; `docs/componentes.md` §ConfirmDialog, `docs/ui-guidelines.md` §4.10, `docs/acessibilidade.md`).** Com o foco em "Cancelar", Enter executava a ação primária. Agora, em "Cancelar", na ação secundária ou num botão do `children`, Enter ativa o próprio botão; em campo de uma linha e na primária, continua confirmando. A correção veio do premium-leads (`36a884a6`), e a peça do catálogo fica idêntica à de lá.
+- **Pendência: levar ao Tasks.** As três correções moram em `ajustes/` e precisam ser feitas também no Tasks, a origem das peças (`src/components/ui/filter-bar.tsx`, `date-picker.tsx` e `confirm-dialog.tsx`), junto com as da v0.29.1 e a pendência de portar os ajustes da v0.27.0.
+- **Prova:** numa cópia do premium-leads, com as peças sem edição, os testes dos nomes, do `shadow-none` e do Enter falham com as peças da v0.29.1 e passam com as novas. No navegador, a 375px e a 1280px, nos dois temas, as listas de Notificações e de Campanhas, com dados fictícios, sem e com datas e com o painel "Filtros" aberto no celular, não têm violação do axe (WCAG 2 A e AA e 2.1 A e AA); Enter em "Cancelar" cancela; e cada segmento da data tem um contorno só. As peças passam em `pnpm lint`, `pnpm lint:typed`, `pnpm format:check`, `pnpm typecheck`, `pnpm test` (sem os testes que exigem banco) e `pnpm dry`.
+- **Catálogo ressincronizado**, com as URLs das dependências fixadas na `v0.29.2`, a partir do mesmo commit do Tasks (`4e35978a`): só mudam os três arquivos acima.
+- **README, `AGENTS.md` (regra 6) e `docs/componentes.md`:** os comandos e o `components.json` apontam para a `v0.29.2`.
+- **`package.json`**: `version` 0.29.2.
+
 ## v0.29.1 · 2026-12-23
 
 Duas correções de foco e de acessibilidade, achadas no premium-leads (change `refinos-de-campos-e-entrada`, decisão 1 do dono, de 23/12/2026, que autorizou corrigir na camada `ajustes/`). Nenhum token mudou, nenhuma prop pública foi criada ou removida, e o desenho dos menus é o mesmo.

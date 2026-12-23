@@ -790,7 +790,7 @@ Premium-design v0.26.0 (change `almoxarifado-item-painel-layout`).
 - Diálogo central, raio `--r-xl`, sombra `--sh-lg`.
 - Título 18/700, descrição 13.5/normal `--premium-steel`.
 - Ações: ghost à esquerda, ação destrutiva no `Button variant="danger"` (`--alert-solid`; não usar yellow para destrutivo).
-- Teclado: `Esc` cancela em qualquer foco. `Enter` confirma, menos num campo de várias linhas (`Textarea` ou elemento editável do `children`): ali Enter quebra a linha, e Ctrl+Enter (Cmd+Enter no macOS) confirma. Se o diálogo mostrar dica de teclado e tiver campo de várias linhas, a dica diz "Ctrl+Enter confirma".
+- Teclado: `Esc` cancela em qualquer foco. `Enter` confirma, menos com o foco em outro botão do diálogo (Enter ativa o próprio botão: em "Cancelar", cancela) e num campo de várias linhas (`Textarea` ou elemento editável do `children`): ali Enter quebra a linha, e Ctrl+Enter (Cmd+Enter no macOS) confirma. Se o diálogo mostrar dica de teclado e tiver campo de várias linhas, a dica diz "Ctrl+Enter confirma".
 
 ### 4.11 Avatar e avatar stack
 

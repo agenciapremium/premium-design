@@ -39,7 +39,7 @@ focus-visible: ring 2px var(--yellow) ou shadow 0 0 0 2px var(--yellow-50)
 ```
 
 - Nunca `outline: none` sem substituto visível.
-- **Moldura que desenha o foco do campo interno** (`focus-within`; ex.: `Input` com `prefixo`): o campo interno leva `outline-none` **e** `shadow-none`. Só com `outline-none`, o halo da regra global `:focus-visible` aparece dentro da moldura, como um segundo contorno.
+- **Moldura que desenha o foco do campo interno** (`focus-within`; ex.: `Input` com `prefixo` e os segmentos do `DatePicker`): o campo interno leva `outline-none` **e** `shadow-none`. Só com `outline-none`, o halo da regra global `:focus-visible` aparece dentro da moldura, como um segundo contorno.
 - Em cabeçalhos de accordion, o foco usa `inset shadow` para não vazar da moldura.
 
 ## Alvos de toque
@@ -53,7 +53,7 @@ focus-visible: ring 2px var(--yellow) ou shadow 0 0 0 2px var(--yellow-50)
 | Tecla | Comportamento |
 |---|---|
 | `Tab` / `Shift+Tab` | Percorre na ordem do DOM (FAB, dial, formulários) |
-| `Enter` | Confirma diálogo (`ConfirmDialog`); ativa linha de tabela; envia formulário. `Enter`/`Espaço` abrem Select e MultiSelect |
+| `Enter` | Confirma diálogo (`ConfirmDialog`), menos com o foco em outro botão dele, que é ativado; ativa linha de tabela; envia formulário. `Enter`/`Espaço` abrem Select e MultiSelect |
 | `Esc` | Fecha slide-over (apenas o painel do **topo** da pilha), diálogo, popover, dropdown, lightbox, dial do FAB, MultiSelect e seletor de emoji |
 | `↑` / `↓` | Navegam itens do dial do FAB, do dropdown de menções, das opções do Select e dos resultados da busca global; `↓` num segmento do DatePicker abre o calendário |
 | `←` / `→` | Navegam materiais no lightbox |

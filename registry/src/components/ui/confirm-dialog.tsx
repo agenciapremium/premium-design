@@ -87,6 +87,8 @@ export function ConfirmDialog({
     alternativo: confirmRef,
   });
 
+  // Enter num botão que não é o de confirmar ("Cancelar", a ação secundária, um
+  // botão do `children`) fica com o navegador, que ativa o próprio botão.
   // Regra pura em `tecla-confirmacao.ts` (change
   // catalogo-filterbar-faixa-busca-correcoes, D4): num `Textarea` ou elemento
   // editável, Enter quebra a linha (sem `preventDefault`) e Ctrl/Cmd+Enter
@@ -102,7 +104,7 @@ export function ConfirmDialog({
     if (acao === "cancelar") {
       e.stopPropagation();
       onClose();
-    } else if (acao === "confirmar") {
+    } else if (acao === "confirmar" && !outroBotao(e.target, confirmRef.current)) {
       e.preventDefault();
       if (!confirmDisabled) onConfirm();
     }
@@ -211,3 +213,8 @@ export function ConfirmDialog({
 }
 
 const semAssinatura = () => () => {};
+
+/** O alvo do Enter é um botão que não é o de confirmar? */
+function outroBotao(alvo: EventTarget, confirmar: HTMLButtonElement | null): boolean {
+  return alvo instanceof HTMLButtonElement && alvo !== confirmar;
+}

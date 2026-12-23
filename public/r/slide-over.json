@@ -8,10 +8,10 @@
     "motion@^12.42.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.1/public/r/menu-acoes.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.1/public/r/motion.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.1/public/r/overlay-pilha.json",
-    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.1/public/r/use-dialogo-foco.json"
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.2/public/r/menu-acoes.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.2/public/r/motion.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.2/public/r/overlay-pilha.json",
+    "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.2/public/r/use-dialogo-foco.json"
   ],
   "files": [
     {

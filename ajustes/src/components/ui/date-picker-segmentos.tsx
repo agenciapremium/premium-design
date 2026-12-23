@@ -31,8 +31,9 @@ interface CampoSegmentosProps {
   onAlternar: () => void;
 }
 
+// Quem desenha o foco é a moldura: `shadow-none` anula o halo da regra global `:focus-visible`.
 const segInputCls =
-  "bg-transparent text-center tabular-nums text-[var(--premium-ink)] outline-none placeholder:text-[var(--premium-gray)] disabled:cursor-not-allowed";
+  "bg-transparent text-center tabular-nums text-[var(--premium-ink)] shadow-none outline-none placeholder:text-[var(--premium-gray)] disabled:cursor-not-allowed";
 
 /**
  * Campo do `DatePicker` (variante `field`): dia, mês e ano digitados em
