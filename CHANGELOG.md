@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.29.1 · 2026-12-23
+
+Duas correções de foco e de acessibilidade, achadas no premium-leads (change `refinos-de-campos-e-entrada`, decisão 1 do dono, de 23/12/2026, que autorizou corrigir na camada `ajustes/`). Nenhum token mudou, nenhuma prop pública foi criada ou removida, e o desenho dos menus é o mesmo.
+
+- **Contorno único no `Input` com `prefixo` (`input.tsx`; `docs/componentes.md` §Input, `docs/acessibilidade.md` §Foco visível).** A moldura desenha o foco, mas o campo interno só tinha `outline-none`: o halo da regra global `:focus-visible` aparecia dentro da moldura, como um segundo contorno entre o prefixo e o valor. O campo interno ganha `shadow-none`.
+- **`listbox` só com opções nos filtros de seleção da `FilterBar` (`filter-bar-selecao.tsx`, `filter-bar-painel.tsx`; `docs/componentes.md` §FilterBar, `docs/acessibilidade.md` §ARIA).** O painel inteiro era o `listbox` e continha o campo de busca, e o axe reprovava a regra `aria-required-children` (WCAG 1.3.1, impacto crítico) em todo filtro com oito opções ou mais. Agora o `listbox` é uma lista dentro do painel, só com as opções, na seleção única e na múltipla (com `aria-multiselectable`); a busca e "Nenhum resultado." ficam fora dela, como no `Select`. No `PainelFiltro`, interno da barra, `role` e `rotulo` passam a ser opcionais e `multiselecionavel` sai; a faixa continua `dialog`.
+  - **Para quem atualiza:** o elemento `role="listbox"` deixa de ser o painel animado. Teste que espera a opacidade do `listbox` passa a olhar o painel (o pai dele).
+- **Mesmo defeito do foco em outra peça, não corrigido aqui:** `DatePicker` na variante `field` (`date-picker-segmentos.tsx`): os segmentos dia, mês e ano têm só `outline-none` dentro da moldura que desenha o foco. A busca da `FilterBar` no celular já anula o halo.
+- **Pendência: levar ao Tasks.** As duas correções moram em `ajustes/` e precisam ser feitas também no Tasks, a origem das peças (`src/components/ui/input.tsx` e `src/components/ui/filter-bar.tsx`), junto com a pendência de portar os ajustes da v0.27.0.
+- **Prova:** numa cópia do premium-leads, com as peças sem edição, os testes de estrutura do `listbox` e do `shadow-none` falham com as peças anteriores e passam com as novas. No navegador, a 375px e a 1280px, nos dois temas, o axe (WCAG 2 A e AA e 2.1 A e AA) acusava `aria-required-children` nos filtros de oito opções abertos, com e sem resultado, e não acusa mais nenhuma violação; o foco do campo com prefixo, com e sem erro, tem um contorno só. As peças passam em `pnpm lint`, `pnpm lint:typed`, `pnpm format:check`, `pnpm typecheck`, `pnpm test` (sem os testes que exigem banco) e `pnpm dry`.
+- **Catálogo ressincronizado**, com as URLs das dependências fixadas na `v0.29.1`, a partir do mesmo commit do Tasks da v0.29.0 (`4e35978a`): só mudam os três arquivos acima.
+- **README, `AGENTS.md` (regra 6) e `docs/componentes.md`:** os comandos e o `components.json` apontam para a `v0.29.1`; o README também dizia que a peça copiada era a da v0.28.1.
+- **`package.json`**: `version` 0.29.1.
+
 ## v0.29.0 · 2026-12-01
 
 O `LineChart` aceita dia sem dado e não força largura em séries longas. Pedido do dono na aprovação do mockup da aba Insights do QG do Tasks (change `qg-insights`, decisão 1 da Validação visual, 01/12/2026). Nenhum token mudou e nenhuma prop foi criada ou removida.

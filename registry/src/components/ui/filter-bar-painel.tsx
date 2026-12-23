@@ -82,7 +82,11 @@ export function GatilhoFiltro({
   );
 }
 
-/** Painel do menu em portal, com a largura mínima e a altura estimada para a posição. */
+/**
+ * Painel do menu em portal, com a largura mínima e a altura estimada para a posição.
+ * `role` e `rotulo` andam juntos: a faixa é um `dialog` com nome; na seleção, o papel
+ * e o nome são da lista de opções, dentro do painel.
+ */
 export function PainelFiltro({
   aberto,
   rect,
@@ -91,18 +95,16 @@ export function PainelFiltro({
   rotulo,
   largura,
   altura,
-  multiselecionavel,
   className,
   children,
 }: {
   aberto: boolean;
   rect: DOMRect | null;
   panelRef: RefObject<HTMLDivElement | null>;
-  role: AriaRole;
-  rotulo: string;
+  role?: AriaRole;
+  rotulo?: string;
   largura: number;
   altura: number;
-  multiselecionavel?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -113,7 +115,6 @@ export function PainelFiltro({
       {...motionPreset("menu")}
       role={role}
       aria-label={rotulo}
-      aria-multiselectable={multiselecionavel}
       style={popoverPos(rect, Math.max(rect.width, largura), altura)}
       className={cn(dropdownPanelClass, className)}
     >
