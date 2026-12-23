@@ -116,7 +116,7 @@ O `shadcn add` lê o `components.json` da raiz do projeto. Crie o arquivo à mã
     "hooks": "@/hooks"
   },
   "registries": {
-    "@premium": "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.30.0/public/r/{name}.json"
+    "@premium": "https://raw.githubusercontent.com/agenciapremium/premium-design/v0.31.0/public/r/{name}.json"
   }
 }
 ```
@@ -126,7 +126,7 @@ O `shadcn add` lê o `components.json` da raiz do projeto. Crie o arquivo à mã
 Por URL fixada na tag, sem configurar nada além do `components.json`:
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.30.0/public/r/filter-bar.json
+npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.31.0/public/r/filter-bar.json
 ```
 
 Ou pelo namespace `@premium` do `components.json` acima:
@@ -135,7 +135,7 @@ Ou pelo namespace `@premium` do `components.json` acima:
 npx shadcn@latest add @premium/filter-bar @premium/slide-over @premium/confirm-dialog @premium/card-secao
 ```
 
-O comando copia a peça e as peças de que ela depende (cada uma declara as outras em `registryDependencies`, por URL fixada na mesma tag, menos a `utils`, que o sistema já tem) e instala os pacotes npm declarados (`motion`, `lucide-react` e, no `emoji-picker`, o `emoji-mart`). `react`, `react-dom` e `next` não são instalados: o projeto já os tem. Desde a v0.25.0, a peça base não vem junto: veja [abaixo](#tokens-tema-e-padrões-o-pacote-ou-a-peça-base). A tag fixa a versão: a peça copiada é a da v0.30.0, mesmo que a `main` avance. Atualizar é trocar a tag e copiar de novo.
+O comando copia a peça e as peças de que ela depende (cada uma declara as outras em `registryDependencies`, por URL fixada na mesma tag, menos a `utils`, que o sistema já tem) e instala os pacotes npm declarados (`motion`, `lucide-react` e, no `emoji-picker`, o `emoji-mart`). `react`, `react-dom` e `next` não são instalados: o projeto já os tem. Desde a v0.25.0, a peça base não vem junto: veja [abaixo](#tokens-tema-e-padrões-o-pacote-ou-a-peça-base). A tag fixa a versão: a peça copiada é a da v0.31.0, mesmo que a `main` avance. Atualizar é trocar a tag e copiar de novo.
 
 ### Tokens, tema e padrões: o pacote ou a peça base
 
@@ -156,7 +156,7 @@ Desde a v0.25.0, nenhuma peça traz a `premium-base` junto. Antes da primeira pe
 2. **Sem o pacote**: copie a peça base uma vez, antes da primeira peça. Ela grava em `src/styles/premium/` o núcleo do `css/` deste repo (`tokens.css`, `theme.css`, `base.css`, `motion.css`) e os padrões de `css/patterns/` que as peças usam:
 
    ```bash
-   npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.30.0/public/r/premium-base.json
+   npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.31.0/public/r/premium-base.json
    ```
 
    ```css
@@ -271,7 +271,7 @@ A lista completa, com dependências e arquivos, está em [`registry.json`](regis
 - **Gráficos:** `bar-chart`, `line-chart`, `pie-chart`.
 - **Motion:** `motion-provider`.
 - **Hooks:** `use-dialogo-foco`, `use-toast`, `use-count-up`, `use-infinite-window`, `use-set-params`, `use-filtros-persistidos`, `use-busca-local`, `use-painel-ancorado`.
-- **Funções de apoio:** `utils`, `format`, `motion`, `constants`, `popover-pos`, `overlay-pilha`, `foco`, `view-transition`, `painel-cards-pos`, `kbd`, `debounce`, `link-markdown`, `view-sort`, `filtros-ativos`, `tecla-confirmacao`, `busca-filtro-url`, `views-salvas`.
+- **Funções de apoio:** `utils`, `format`, `motion`, `constants`, `popover-pos`, `overlay-pilha`, `foco`, `view-transition`, `painel-cards-pos`, `kbd`, `debounce`, `link-markdown`, `view-sort`, `filtros-ativos`, `filtros-opcoes`, `tecla-confirmacao`, `busca-filtro-url`, `views-salvas`.
 
 Ficam fora, porque dependem do domínio do Tasks: o shell (sidebar, topbar, menu da conta), o cartão de documento, o Drive, o `Lightbox`, o `MarkdownView`, o editor rico, a presença em tempo real, a página de erro com a logo e o `PageHeader`.
 

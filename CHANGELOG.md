@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.31.0 · 2026-12-23
+
+Filtros que mostram primeiro o que está escolhido, separam ativos de inativos e limpam um de cada vez. Pedido do dono, que veio do Tasks (change `filtros-selecionados-ativos-limpar`). Nenhum token mudou, nenhuma prop foi removida, e quem não informa `inativo` só ganha a ordem e o botão de limpar.
+
+- **Escolhidas no topo (`filter-bar-opcoes.tsx`, `filtros-opcoes.ts`; `docs/componentes.md` §FilterBar, `docs/ui-guidelines.md` §3.4).** No filtro com busca ou com divisão, as opções escolhidas abrem a lista, seguidas de uma divisória, e o corte de seis itens não as esconde mais. O lugar é decidido ao abrir, ao buscar e ao limpar: marcar uma opção não a move. Lista curta de ordem fixa (Prioridade, Status) fica como estava.
+- **Ativos e inativos (`FilterOption.inativo`).** Com ao menos uma opção `inativo: true`, o painel separa "Ativos" e "Inativos" (`role="group"`). A inativa que está no topo leva "Inativo" à direita. Lista dividida não recebe o corte padrão.
+- **"Limpar seleção" em cada filtro.** `select` e `multiselect` ganham o botão no alto do painel quando há escolha. No `select`, ele entra no lugar da linha genérica ("Todos"); linha neutra com texto próprio ("Período anterior") continua. O período ganha um `X` na pílula (`filter-bar-periodo.tsx`), com alvo de 40px, e 44px no celular.
+  - **Para quem atualiza:** com escolha feita, a opção "Todos" do `select` deixa de existir: teste que clica nela passa a clicar em "Limpar seleção de <rótulo>". Teste que lê a ordem das opções com algo escolhido precisa contar com as escolhidas no topo.
+- **Peça nova `filtros-opcoes`.** Função pura com a ordem, o corte e a divisão, para quem monta outra tela com as mesmas opções. O `filter-bar` a importa, e o comando de cópia traz as duas.
+- **`SingleSelectItem` (`pilula-dropdown.tsx`):** prop nova e opcional `apoio`, um texto curto à direita.
+- **Ajustes refeitos:** `filter-bar` e `pilula` em `ajustes/`, sobre os arquivos novos do Tasks. A `filter-bar` ganha dois arquivos, `filter-bar-opcoes.tsx` e `filter-bar-periodo.tsx`, para caber no limite de linhas.
+- **Prova:** no Tasks, 7530 testes, `tsc`, `eslint` e `next build` passam, e o roteiro no navegador confere as telas com filtro de colaborador e de cliente, no computador e no celular, nos dois temas. No modelo do `premium-stack`, sem edição depois de copiadas, as peças passam em lint, lint tipado, formatação, tipos e código clonado, e a barra foi conferida no navegador a 1440px e a 375px.
+- **Catálogo ressincronizado**, com as URLs das dependências fixadas na `v0.31.0`.
+- **README, `AGENTS.md` (regra 6) e `docs/componentes.md`:** os comandos e o `components.json` apontam para a `v0.31.0`.
+- **`package.json`**: `version` 0.31.0.
+
 ## v0.30.0 · 2026-12-23
 
 Saber que há um diálogo aberto, para um aviso passageiro esperar a pessoa terminar. Veio do Tasks (change `notificacoes-balao-com-painel-aberto`): os balões de notificação cobriam o painel aberto, e o X deles não respondia porque o resto da página fica inerte. Nenhum token mudou, nenhum desenho mudou e nada foi removido.

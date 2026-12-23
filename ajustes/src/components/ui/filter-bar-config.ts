@@ -1,6 +1,6 @@
 /**
  * Tipos e regras puras da `FilterBar`: a configuração de cada filtro e de cada
- * aba, e a busca e o limite das opções dos filtros de seleção.
+ * aba. A ordem, a busca e o limite das opções moram em `lib/helpers/filtros-opcoes`.
  */
 import type { useSearchParams } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -10,21 +10,12 @@ export type FilterType = "select" | "multiselect" | "daterange" | "toggle" | "se
 export interface FilterOption {
   value: string;
   label: string;
+  /**
+   * Fora de atividade (ex.: colaborador ou cliente desativado). Basta uma opção assim
+   * para o painel separar a lista em "Ativos" e "Inativos", nesta ordem.
+   */
+  inativo?: boolean;
 }
-
-// Busca acento/caixa-insensível — mesmo padrão de multi-select.tsx / select.tsx.
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-
-/** A partir deste tamanho a lista ganha campo de busca automaticamente. */
-const BUSCA_A_PARTIR_DE = 8;
-
-/**
- * Limite padrão de opções exibidas (sem termo) quando a busca está disponível e a
- * lista é longa — padrão global (capability filter-bar-busca-layout-global), no mesmo
- * espírito do filtro "Projeto" da Gestão de Demandas. `limiteVisivel` por filtro
- * sobrescreve; nunca corta quando não há busca (itens ficariam inacessíveis).
- */
-const LIMITE_VISIVEL_PADRAO = 6;
 
 export interface FilterConfig {
   /** Chave usada na URL (para `daterange` e `faixa` vira `<key>De` e `<key>Ate`). */
@@ -37,12 +28,14 @@ export interface FilterConfig {
   placeholder?: string;
   /**
    * Força (ou oculta) o campo de busca nas opções (`select`/`multiselect`).
-   * Default: automático — aparece quando há ao menos `BUSCA_A_PARTIR_DE` opções.
+   * Default: automático — aparece quando há ao menos `BUSCA_A_PARTIR_DE` opções
+   * (`filtros-opcoes.ts`).
    */
   searchable?: boolean;
   /**
    * Limite de opções exibidas **enquanto não há termo de busca** (ex.: 5). Ao
-   * digitar, a busca abrange a lista completa (não só as visíveis por padrão).
+   * digitar, a busca abrange a lista completa (não só as visíveis por padrão). As
+   * escolhidas ficam no topo e não contam no limite.
    */
   limiteVisivel?: number;
   /**
@@ -78,36 +71,6 @@ export function comDependentes(
   const updates: Record<string, string | null> = { [filter.key]: valor };
   if (valor === null) for (const k of filter.limpaJunto ?? []) updates[k] = null;
   return updates;
-}
-
-export function mostrarBuscaPara(filter: FilterConfig): boolean {
-  return filter.searchable ?? (filter.options?.length ?? 0) >= BUSCA_A_PARTIR_DE;
-}
-
-/**
- * Limite efetivo de itens visíveis (sem termo). Usa `limiteVisivel` quando o filtro o
- * define; senão aplica `LIMITE_VISIVEL_PADRAO` **apenas quando a busca está
- * disponível** (do contrário os itens ocultos ficariam inacessíveis) e a lista é maior
- * que o limite. `null` = não cortar.
- */
-function limiteEfetivo(filter: FilterConfig): number | null {
-  if (filter.limiteVisivel != null) return filter.limiteVisivel;
-  if (!mostrarBuscaPara(filter)) return null;
-  const n = filter.options?.length ?? 0;
-  return n > LIMITE_VISIVEL_PADRAO ? LIMITE_VISIVEL_PADRAO : null;
-}
-
-/**
- * Aplica busca/limite às opções de um filtro select/multiselect, preservando a
- * ordem fornecida pela tela (a FilterBar nunca reordena). Sem termo, corta no limite
- * efetivo; com termo, filtra a lista inteira.
- */
-export function filtrarOpcoes(filter: FilterConfig, termo: string): FilterOption[] {
-  const opcoes = filter.options ?? [];
-  const t = norm(termo.trim());
-  if (t) return opcoes.filter((o) => norm(o.label).includes(t));
-  const lim = limiteEfetivo(filter);
-  return lim != null ? opcoes.slice(0, lim) : opcoes;
 }
 
 export interface TabConfig {
