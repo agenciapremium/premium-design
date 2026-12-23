@@ -52,3 +52,8 @@ export function formatDiaHoraAgencia(data: Date | string): string {
   const p = Object.fromEntries(diaHoraAgencia.formatToParts(d).map((x) => [x.type, x.value]));
   return `${p.day}/${p.month} ${p.hour}:${p.minute}`;
 }
+
+/** `dd/mm/aaaa, hh:mm` de um instante, no fuso da agência. */
+export function formatDataHoraAgencia(data: Date | string): string {
+  return `${formatDateAgencia(data)}, ${formatDiaHoraAgencia(data).slice(-5)}`;
+}

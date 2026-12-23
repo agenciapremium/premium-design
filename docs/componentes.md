@@ -19,7 +19,7 @@ Convenções comuns a todos:
 Desde a premium-design **v0.24.0**, as peças desta página que não dependem do domínio do Tasks são copiáveis por um comando, no formato de registry do shadcn. **Sistema novo nunca reescreve componente do catálogo: copia pelo comando.** A peça chega byte a byte igual ao arquivo do Tasks (ou, desde a v0.27.0, ao ajuste dela ao padrão estrito dos sistemas, em `ajustes/`), com as peças e funções de apoio de que depende e os pacotes npm declarados. Desde a v0.25.0, a peça base (tokens, tema, base, motion e os padrões de CSS que as peças usam) não vem junto: o sistema importa os tokens do pacote `@agenciapremium/premium-design` ou copia a `premium-base` uma vez, antes da primeira peça.
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.2/public/r/filter-bar.json
+npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.30.0/public/r/filter-bar.json
 # ou, com "@premium" em "registries" no components.json do sistema:
 npx shadcn@latest add @premium/filter-bar
 ```
@@ -515,7 +515,9 @@ Foco de overlay em um lugar só ([`src/lib/hooks/use-dialogo-foco.ts`](https://g
 | `reforcoInert` | `boolean` | `true` | Marca o resto da página como `inert` enquanto o overlay está aberto |
 | `aoFechar` | `() => void` | — | Roda depois que o foco volta ao gatilho |
 
-Scrim ou irmão que precise continuar clicável com o overlay aberto leva `data-foco-livre` para ficar fora do `inert`; regiões `aria-live` (toast) também são preservadas.
+Scrim ou irmão que precise continuar clicável com o overlay aberto leva `data-foco-livre` para ficar fora do `inert`; regiões `aria-live` (toast, balão de notificação) também são preservadas.
+
+**`useHaDialogoAberto()`** (v0.30.0), no mesmo arquivo, devolve `true` enquanto algum diálogo prende o foco, que é a condição em que o resto da página fica inerte. Serve a quem deve esperar a pessoa terminar, como o balão de notificação. Popover com `prender: false` não conta. A pilha observada fica em [`src/lib/overlay-pilha.ts`](https://github.com/agenciapremium/tasks/blob/main/src/lib/overlay-pilha.ts).
 
 ## SlideOver — `slide-over.tsx`
 

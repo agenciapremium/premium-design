@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { SELETOR_FOCAVEIS, ehCampoDeTexto, proximoFocavel, type DirecaoFoco } from "@/lib/foco";
+import { assinarFocoPreso, haFocoPreso, prendeOFoco, prenderFoco } from "@/lib/overlay-pilha";
 
 /**
  * Foco gerenciado de overlay (capability overlays-gestao-de-foco). Um hook só,
@@ -72,13 +73,6 @@ const VIEWPORT_ESTREITA = "(max-width: 767px)";
 
 /** Nós que nunca recebem `inert`: não são conteúdo alcançável por foco. */
 const TAGS_FORA_DO_INERT = new Set(["SCRIPT", "STYLE", "LINK", "TEMPLATE", "NOSCRIPT"]);
-
-/**
- * Pilha dos overlays que prendem o foco, na ordem de abertura. Só o último
- * responde ao `Tab` — assim um `ConfirmDialog` aberto sobre um `SlideOver` (ou um
- * painel aninhado) assume o ciclo sem que o de baixo puxe o foco de volta.
- */
-const pilhaDeTrap: object[] = [];
 
 /** O elemento pode receber `Tab` (existe, tem caixa e não está desabilitado)? */
 function visivel(el: HTMLElement): boolean {
@@ -212,8 +206,11 @@ export function useDialogoFoco(opcoes: DialogoFocoOpcoes) {
     const inicio = opcoesRef.current;
     const prender = inicio.prender ?? true;
     const anterior = document.activeElement as HTMLElement | null;
+    // Só o último da pilha responde ao `Tab`: um `ConfirmDialog` aberto sobre um
+    // `SlideOver` (ou um painel aninhado) assume o ciclo sem que o de baixo puxe
+    // o foco de volta.
     const marca = {};
-    if (prender) pilhaDeTrap.push(marca);
+    const soltarFoco = prender ? prenderFoco(marca) : null;
 
     // Foco inicial no próximo frame: o painel acabou de montar e a animação de
     // entrada já começou, então os focáveis do conteúdo já existem.
@@ -228,7 +225,7 @@ export function useDialogoFoco(opcoes: DialogoFocoOpcoes) {
       const container = o.ref.current;
       if (!container) return;
       // Só o overlay do topo prende: o de baixo (ou o painel pai) fica quieto.
-      if (pilhaDeTrap[pilhaDeTrap.length - 1] !== marca) return;
+      if (!prendeOFoco(marca)) return;
       if (o.estaNoTopo && !o.estaNoTopo()) return;
 
       // Recalculados a cada Tab: o painel ganha e perde controles enquanto está
@@ -267,10 +264,9 @@ export function useDialogoFoco(opcoes: DialogoFocoOpcoes) {
 
     return () => {
       cancelAnimationFrame(raf);
-      if (prender) {
+      if (soltarFoco) {
         document.removeEventListener("keydown", onKeyDown);
-        const i = pilhaDeTrap.lastIndexOf(marca);
-        if (i !== -1) pilhaDeTrap.splice(i, 1);
+        soltarFoco();
       }
       // O inert sai ANTES da devolução: o gatilho pode estar no painel de baixo,
       // que este overlay havia marcado.
@@ -279,4 +275,12 @@ export function useDialogoFoco(opcoes: DialogoFocoOpcoes) {
       opcoesRef.current.aoFechar?.();
     };
   }, [aberto]);
+}
+
+/**
+ * Há um diálogo modal aberto agora? Para quem precisa esperar a pessoa terminar,
+ * como o balão de notificação. No servidor, sempre `false`.
+ */
+export function useHaDialogoAberto(): boolean {
+  return useSyncExternalStore(assinarFocoPreso, haFocoPreso, () => false);
 }

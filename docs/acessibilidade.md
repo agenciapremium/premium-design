@@ -69,7 +69,7 @@ O que o hook garante, em todo overlay modal:
 1. **Entra**: ao abrir, o foco vai para o alvo inicial dentro do painel (primeiro controle focável do conteúdo; o título quando não há controle **ou** quando a viewport tem menos de 768px e o alvo é campo de digitação, para não abrir o teclado virtual).
 2. **Fica**: enquanto o overlay é o topo da pilha, `Tab` e `Shift+Tab` ciclam apenas entre os focáveis do painel, recalculados a cada tecla (campos que aparecem depois entram no ciclo). Um painel aninhado ou um diálogo aberto por cima assume o ciclo; o de baixo fica quieto.
 3. **Volta**: ao fechar por qualquer caminho (`Esc`, scrim, botão, navegação), o foco retorna ao elemento que o tinha antes — se ele não existir mais, vai para o corpo do documento, sem erro.
-4. **Reforço `inert`**: enquanto o overlay do topo está aberto, o restante da página recebe `inert` (quando o navegador suporta), removido no fechamento. É reforço; a garantia é o ciclo de `Tab`. Ficam de fora os scrims (`data-foco-livre`, que precisam continuar clicáveis para fechar) e as regiões `aria-live` (o toast continua anunciando).
+4. **Reforço `inert`**: enquanto o overlay do topo está aberto, o restante da página recebe `inert` (quando o navegador suporta), removido no fechamento. É reforço; a garantia é o ciclo de `Tab`. Ficam de fora os scrims (`data-foco-livre`, que precisam continuar clicáveis para fechar) e as regiões `aria-live` (o toast e o balão de notificação continuam anunciando e respondendo).
 
 Por componente:
 

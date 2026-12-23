@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.30.0 · 2026-12-23
+
+Saber que há um diálogo aberto, para um aviso passageiro esperar a pessoa terminar. Veio do Tasks (change `notificacoes-balao-com-painel-aberto`): os balões de notificação cobriam o painel aberto, e o X deles não respondia porque o resto da página fica inerte. Nenhum token mudou, nenhum desenho mudou e nada foi removido.
+
+- **`useHaDialogoAberto()` (`use-dialogo-foco.ts`; `docs/componentes.md` §useDialogoFoco).** Devolve `true` enquanto algum diálogo prende o foco: slide-over, painel de cards, confirmação, lightbox e o que mais usar o `useDialogoFoco`. Popover com `prender: false` não conta. No servidor, sempre `false`.
+- **Pilha de foco observável (`overlay-pilha.ts`).** A pilha que o `useDialogoFoco` guardava para si passa a morar aqui, com `prenderFoco`, `prendeOFoco`, `haFocoPreso` e `assinarFocoPreso`. O comportamento do foco é o mesmo.
+  - **Para quem atualiza:** o `use-dialogo-foco` novo importa a `overlay-pilha` nova. O comando de cópia traz as duas; quem copia à mão leva as duas.
+- **Regra de uso (`docs/ui-guidelines.md`, `docs/acessibilidade.md`).** O balão de notificação espera o último diálogo fechar, e o contêiner dele é `aria-live`, para ficar fora do `inert`.
+- **Ajuste refeito:** `use-dialogo-foco` em `ajustes/`, sobre o arquivo novo do Tasks (só a formatação difere).
+- **Veio junto na sincronização:** `formatDataHoraAgencia` (`format.ts`), que mostra data e hora no fuso da agência. Já estava no Tasks.
+- **Prova:** no Tasks, 7502 testes, `tsc`, `eslint` e `next build` passam, e o roteiro no navegador confere slide-over, confirmação, modal do card, busca global, lightbox e gaveta do menu. No modelo do `premium-stack`, sem edição depois de copiadas, `use-dialogo-foco` e `overlay-pilha` passam em lint, lint tipado, formatação, tipos e código clonado.
+- **Catálogo ressincronizado**, com as URLs das dependências fixadas na `v0.30.0`.
+- **README, `AGENTS.md` (regra 6) e `docs/componentes.md`:** os comandos e o `components.json` apontam para a `v0.30.0`.
+- **`package.json`**: `version` 0.30.0.
+
 ## v0.29.2 · 2026-12-23
 
 Três correções de acessibilidade e de teclado, achadas no premium-leads. Nenhum token mudou, nenhuma prop foi criada ou removida, e o único desenho que muda é o foco do `DatePicker`.
