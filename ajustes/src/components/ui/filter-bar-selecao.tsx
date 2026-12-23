@@ -46,7 +46,9 @@ function OpcoesBusca({
 
 /**
  * Painel dos filtros de seleção: a busca (listas longas), as opções e o
- * "Nenhum resultado." quando a busca não acha nada.
+ * "Nenhum resultado." quando a busca não acha nada. Filho de `listbox` só pode
+ * ser opção (axe `aria-required-children`): por isso o `listbox` é a lista, e a
+ * busca e o aviso ficam fora dela, como no `Select`.
  */
 function PainelOpcoes({
   filter,
@@ -70,20 +72,13 @@ function PainelOpcoes({
   children: ReactNode;
 }) {
   return (
-    <PainelFiltro
-      aberto={aberto}
-      rect={rect}
-      panelRef={panelRef}
-      role="listbox"
-      rotulo={filter.label}
-      largura={220}
-      altura={320}
-      multiselecionavel={multiselecionavel}
-    >
+    <PainelFiltro aberto={aberto} rect={rect} panelRef={panelRef} largura={220} altura={320}>
       {mostrarBuscaPara(filter) && (
         <OpcoesBusca value={busca} onChange={onBusca} label={filter.label} />
       )}
-      {children}
+      <div role="listbox" aria-label={filter.label} aria-multiselectable={multiselecionavel}>
+        {children}
+      </div>
       {vazio && (
         <div className="py-4 text-center text-[13px] text-[var(--premium-gray)]">
           Nenhum resultado.

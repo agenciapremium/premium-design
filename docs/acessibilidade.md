@@ -39,6 +39,7 @@ focus-visible: ring 2px var(--yellow) ou shadow 0 0 0 2px var(--yellow-50)
 ```
 
 - Nunca `outline: none` sem substituto visível.
+- **Moldura que desenha o foco do campo interno** (`focus-within`; ex.: `Input` com `prefixo`): o campo interno leva `outline-none` **e** `shadow-none`. Só com `outline-none`, o halo da regra global `:focus-visible` aparece dentro da moldura, como um segundo contorno.
 - Em cabeçalhos de accordion, o foco usa `inset shadow` para não vazar da moldura.
 
 ## Alvos de toque
@@ -92,6 +93,7 @@ Por componente:
 | Accordion | gatilho `<button aria-expanded aria-controls>`; ações/meta **fora** do botão (HTML válido) |
 | Tabs / SegmentedTabs | `role="tablist"` / `role="tab"` / `aria-selected` |
 | Select | gatilho `role="combobox"` + `aria-expanded`/`aria-haspopup="listbox"`/`aria-controls`; lista `role="listbox"` com `role="option"` + `aria-selected`; `aria-required` advisory |
+| Filtros de seleção da FilterBar | gatilho `aria-haspopup="listbox"` + `aria-expanded`; painel sem papel, com a busca (`aria-label="Buscar em {rótulo}"`), a lista `role="listbox"` + `aria-label` (e `aria-multiselectable` na seleção múltipla) só com `role="option"` + `aria-selected`, e "Nenhum resultado." fora da lista. Filho de `listbox` é só `option` ou `group` (axe `aria-required-children`) |
 | MultiSelect | gatilho `role="button"` + `aria-haspopup="listbox"`/`aria-expanded`/`aria-disabled`; painel `role="dialog"`; opções com `aria-pressed`; remoção de badge com `aria-label="Remover {label}"` |
 | EmojiPicker | gatilho `aria-label` + `aria-haspopup="dialog"`/`aria-expanded`; painel `role="dialog" aria-label="Seletor de emoji"`; loading `role="status" aria-label="Carregando emojis"` |
 | DatePicker | campo composto `role="group"` + `aria-labelledby`; segmentos com `aria-label` "Dia"/"Mês"/"Ano"; gatilho do calendário `aria-haspopup="dialog"` |

@@ -65,7 +65,8 @@ export function Input({ label, error, className, id, prefixo, ...props }: InputP
           <input
             id={id}
             className={cn(
-              "w-full bg-transparent py-[11px] font-[family-name:var(--font-ubuntu),system-ui,sans-serif] text-[13px] text-[var(--premium-ink)] outline-none",
+              // Quem desenha o foco é a moldura: `shadow-none` anula o halo da regra global `:focus-visible`.
+              "w-full bg-transparent py-[11px] font-[family-name:var(--font-ubuntu),system-ui,sans-serif] text-[13px] text-[var(--premium-ink)] shadow-none outline-none",
               "placeholder:text-[var(--premium-gray)]",
               className,
             )}

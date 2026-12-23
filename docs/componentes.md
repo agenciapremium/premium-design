@@ -19,7 +19,7 @@ Convenções comuns a todos:
 Desde a premium-design **v0.24.0**, as peças desta página que não dependem do domínio do Tasks são copiáveis por um comando, no formato de registry do shadcn. **Sistema novo nunca reescreve componente do catálogo: copia pelo comando.** A peça chega byte a byte igual ao arquivo do Tasks (ou, desde a v0.27.0, ao ajuste dela ao padrão estrito dos sistemas, em `ajustes/`), com as peças e funções de apoio de que depende e os pacotes npm declarados. Desde a v0.25.0, a peça base (tokens, tema, base, motion e os padrões de CSS que as peças usam) não vem junto: o sistema importa os tokens do pacote `@agenciapremium/premium-design` ou copia a `premium-base` uma vez, antes da primeira peça.
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.0/public/r/filter-bar.json
+npx shadcn@latest add https://raw.githubusercontent.com/agenciapremium/premium-design/v0.29.1/public/r/filter-bar.json
 # ou, com "@premium" em "registries" no components.json do sistema:
 npx shadcn@latest add @premium/filter-bar
 ```
@@ -164,7 +164,7 @@ Campo de texto com label (eyebrow 11px) e erro embutidos.
 |---|---|---|
 | `label` | `string` | Renderiza `<label htmlFor>` acima |
 | `error` | `string` | Borda `--danger` + mensagem 11px abaixo |
-| `prefixo` | `string` | Texto fixo dentro do campo, antes do valor (ex.: DDI "+55") — não editável, o caret nunca entra nele; a moldura vira um wrapper `focus-within` |
+| `prefixo` | `string` | Texto fixo dentro do campo, antes do valor (ex.: DDI "+55") — não editável, o caret nunca entra nele; a moldura vira um wrapper `focus-within`, que desenha o foco sozinha: o campo interno anula o contorno e o halo da regra global `:focus-visible` (`outline-none shadow-none`, v0.29.1) |
 | `ref` | `Ref<HTMLInputElement>` | — |
 | …rest | `InputHTMLAttributes` | — |
 
@@ -421,6 +421,8 @@ Comportamento estrutural: os filtros vivem em **linha única com rolagem horizon
 - **Fechar:** o mesmo botão, o rodapé ou `Esc` dentro do painel ou no botão; o foco volta ao botão. O `Esc` de um menu de filtro aberto fecha só o menu.
 - **Um controle só por filtro:** a peça não duplica nada para o celular. No computador, os invólucros do painel ficam `display: contents` e a ordem da linha vem de `order`; por isso os testes em jsdom (sem CSS) veem um controle de cada, mais o resumo e o botão de filtros.
 - **Nomes acessíveis (v0.28.1):** o gatilho que mostra só o valor no celular tem um `aria-label` que contém os dois textos à vista, o do computador e o do celular (WCAG 2.5.3, "rótulo no nome"; regra `label-content-name-mismatch` do axe), e não depende do tamanho da tela: seleção única "Situação: Todas" ou "Situação: Desativadas"; várias escolhas "Origem: Todos" ou "Origem, 2 opções: Site, Evento"; faixa "Nota: Qualquer valor" ou "Nota: 10 a 80". O contador da seleção múltipla aparece só no computador: no celular, o gatilho já lista as opções escolhidas. Na v0.28.0, o nome era só o rótulo ("Situação", "Origem: 2 opções"), e o axe reprovava o painel aberto no celular.
+
+**Estrutura dos menus de seleção (v0.29.1).** O painel em portal não tem papel próprio. Dentro dele ficam, nesta ordem, o campo de busca (quando há), a lista `role="listbox"` (com o `aria-label` do filtro e, na seleção múltipla, `aria-multiselectable`), que contém só `role="option"`, e o texto "Nenhum resultado.", fora da lista. A estrutura é a mesma com e sem busca, e igual à do `Select`. Antes, o painel inteiro era o `listbox`, e o axe reprovava a regra `aria-required-children` em todo filtro com busca. O painel da `faixa` continua `role="dialog"`. Teste que espera a animação do menu olha o painel (o pai do `listbox`): a opacidade anima nele, não na lista.
 
 Subexport **`ViewTabsPill`** (`compacta?: boolean`, que a `FilterBar` passa no painel do celular; fora dela, sem a prop, nada muda): o grupo de tabs de visão com pílula deslizante (indicador CSS medido por ref), para telas que precisam de um **segundo** grupo de abas fora da barra e em outro param (ex.: abas "Todas/Para hoje/Atrasadas" da visão Tabela) — reusar com `useSetParams` mantém visual e reset de página num só lugar.
 
