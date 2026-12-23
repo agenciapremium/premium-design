@@ -39,7 +39,7 @@ focus-visible: ring 2px var(--yellow) ou shadow 0 0 0 2px var(--yellow-50)
 ```
 
 - Nunca `outline: none` sem substituto visível.
-- **Moldura que desenha o foco do campo interno** (`focus-within`; ex.: `Input` com `prefixo`): o campo interno leva `outline-none` **e** `shadow-none`. Só com `outline-none`, o halo da regra global `:focus-visible` aparece dentro da moldura, como um segundo contorno.
+- **Moldura que desenha o foco do campo interno** (`focus-within`; ex.: `Input` com `prefixo` e os segmentos do `DatePicker`): o campo interno leva `outline-none` **e** `shadow-none`. Só com `outline-none`, o halo da regra global `:focus-visible` aparece dentro da moldura, como um segundo contorno.
 - Em cabeçalhos de accordion, o foco usa `inset shadow` para não vazar da moldura.
 
 ## Alvos de toque
