@@ -729,6 +729,16 @@ Tipos:
   portal e fecha os dois.
 - **A central de notificações do sino não é slide-over**: é o painel de cards
   flutuantes (`padroes-de-interacao.md`), porque é leitura e triagem rápida, sem formulário.
+- **O balão de notificação espera o diálogo fechar.** Com slide-over, modal do
+  card, confirmação, busca global, lightbox ou a gaveta do menu aberta, a
+  notificação nova só atualiza o número do sino. O balão aparece quando o último
+  diálogo fecha, com os sete segundos inteiros, e no máximo quatro por vez. Menu
+  e popover não seguram o balão.
+  - Ao abrir o sistema não há balão: o que chegou na ausência aparece só no
+    número do sino e na lista.
+  - Abrir a lista do sino descarta os balões, sem marcar nada como lido.
+  - Outro aviso passageiro que cubra conteúdo segue a mesma regra, com
+    `useHaDialogoAberto()` (`componentes.md`).
 - **Formulário com vários campos não mora em popover.** O slide-over é o padrão;
   o popover é para **escolha atômica** — um valor, uma data, um emoji, uma
   entrada rápida de um campo (§4.24). A linha divisória é prática, não estética:

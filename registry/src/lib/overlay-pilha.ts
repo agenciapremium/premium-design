@@ -5,6 +5,11 @@
  * precisar da mesma pilha: um slide-over aberto a partir do painel, ou o painel
  * aberto sobre um slide-over, fecham só o de cima.
  *
+ * Guarda também a pilha de quem prende o foco (`useDialogoFoco`), que é maior:
+ * entram nela a confirmação, a busca global e a gaveta da sidebar, que não
+ * passam por `registrarOverlay`. Ela pode ser observada, para quem precisa
+ * reagir à abertura de um diálogo (o balão de notificação espera ele fechar).
+ *
  * Módulo de estado de página (um array por aba), sem React.
  */
 
@@ -50,4 +55,48 @@ export function temOverlayAberto(): boolean {
   if (pilha.length > 0) return true;
   if (typeof document === "undefined") return false;
   return !!document.querySelector('[role="dialog"][aria-modal="true"]');
+}
+
+/** Marcas dos diálogos que prendem o foco, na ordem de abertura. */
+const pilhaDeFoco: object[] = [];
+const ouvintesDeFoco = new Set<() => void>();
+
+function avisarFoco() {
+  for (const ouvir of [...ouvintesDeFoco]) ouvir();
+}
+
+/**
+ * Põe a marca de um diálogo no topo da pilha de foco. Devolve a função que a
+ * retira, em qualquer ordem de fechamento.
+ */
+export function prenderFoco(marca: object): () => void {
+  pilhaDeFoco.push(marca);
+  avisarFoco();
+  return () => {
+    const i = pilhaDeFoco.lastIndexOf(marca);
+    if (i === -1) return;
+    pilhaDeFoco.splice(i, 1);
+    avisarFoco();
+  };
+}
+
+/** Só o último diálogo aberto responde ao `Tab`. */
+export function prendeOFoco(marca: object): boolean {
+  return pilhaDeFoco[pilhaDeFoco.length - 1] === marca;
+}
+
+/**
+ * Há diálogo prendendo o foco? É a mesma condição que deixa o resto da página
+ * inerte. Popover e menu usam o hook sem prender, então não contam.
+ */
+export function haFocoPreso(): boolean {
+  return pilhaDeFoco.length > 0;
+}
+
+/** Avisa a cada diálogo que abre ou fecha. Devolve o cancelamento. */
+export function assinarFocoPreso(ouvir: () => void): () => void {
+  ouvintesDeFoco.add(ouvir);
+  return () => {
+    ouvintesDeFoco.delete(ouvir);
+  };
 }
