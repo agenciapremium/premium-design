@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.32.0 · 2026-12-24
+
+Só documentação: o Portal do Cliente e os Quadros no celular, abaixo de 768px, como o Tasks publicou em 15/12/2026. Nenhum token, CSS do pacote nem peça do catálogo mudou, então consumir esta versão não altera nenhum app existente.
+
+- **Portal do Cliente e Quadros no celular (`docs/ui-guidelines.md` §10.1, nova).** Barra de navegação no pé com até três destinos e "Mais"; uma barra fixa por vez; barra única de 56px no alto, no lugar do cabeçalho, em tela cujo conteúdo é o protagonista; conteúdo que ocupa o que sobra, sem rolar a página; decisão na barra do pé com as ações do painel; orientação de gesto transitória; folha de baixo; folha de filtros com rascunho; seletor de largura total; alvo de 44px e campo com 16px.
+- **Qual padrão de filtros usar no celular (§10 e §10.1).** A barra compacta da `FilterBar` (v0.28.0) continua valendo para as telas em geral. A folha de filtros, que só aplica as escolhas no botão do rodapé, é do Portal do Cliente e dos Quadros.
+- **Coluna do kanban no celular (§10).** O texto dizia que ela tem sempre altura natural; nos Quadros, ocupa a altura da tela.
+- No Tasks, os padrões vêm das changes `portal-cliente-celular` e `portal-celular-ajustes`. As peças citadas são de lá e não estão no catálogo.
+- **Catálogo ressincronizado**, com as URLs das dependências fixadas na `v0.32.0`: nenhum arquivo de peça mudou.
+- **README, `AGENTS.md` (regra 6) e `docs/componentes.md`:** os comandos e o `components.json` apontam para a `v0.32.0`.
+- **`package.json`**: `version` 0.32.0.
+
 ## v0.31.0 · 2026-12-23
 
 Filtros que mostram primeiro o que está escolhido, separam ativos de inativos e limpam um de cada vez. Pedido do dono, que veio do Tasks (change `filtros-selecionados-ativos-limpar`). Nenhum token mudou, nenhuma prop foi removida, e quem não informa `inativo` só ganha a ordem e o botão de limpar.

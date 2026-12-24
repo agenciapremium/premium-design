@@ -1,6 +1,6 @@
 {
   "$comentario": "Gerado por scripts/sincronizar-catalogo.mjs. Não edite à mão: rode npm run catalogo:sincronizar. tasksCommit é o HEAD do Tasks na sincronização; arquivos guarda o sha256 de cada arquivo copiado do Tasks, e ajustes, o de cada arquivo que sai de ajustes/.",
-  "tasksCommit": "fd6bd7e2f4cf0fca68f39136d36785fe57e496c2",
+  "tasksCommit": "358156c87b3e3b7b1cec386082451665846ab357",
   "arquivos": {
     "src/lib/utils.ts": "83992dd448148e9b822345f7a402102a16737fb1d1d1557f9a35c46464b23732",
     "src/lib/format.ts": "c8ec1191c4eb5d5223e448b63181933c49d010df355b0c968aed2502add48377",
