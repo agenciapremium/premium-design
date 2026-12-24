@@ -1826,11 +1826,67 @@ inversão):
   `globals.css`), em qualquer largura.
 - Topbar: busca encolhe para ícone abaixo de **768px** (`md`).
 - Barra de ações da tela: abaixo de **768px**, barra compacta com painel de abas e
-  filtros (§3.4); a partir de 768px, a linha única de sempre.
+  filtros (§3.4); a partir de 768px, a linha única de sempre. O Portal do Cliente e
+  os Quadros usam a folha de filtros (§10.1).
 - Tabelas são montadas por tela (não há primitivo `<MobileTable />`); em telas
   estreitas, mantenha a tabela rolável na horizontal dentro do próprio wrapper.
 - Kanban mantém scroll horizontal sempre (colunas em altura natural no mobile,
-  §4.6).
+  §4.6; nos Quadros, a coluna ocupa a altura da tela, §10.1).
+
+### 10.1 Portal do Cliente e Quadros no celular (abaixo de 768px)
+
+Padrões do Tasks (changes `portal-cliente-celular` e `portal-celular-ajustes`),
+documentados aqui na v0.32.0. Valem no Portal do Cliente e nos links de aprovação sem
+login; os filtros e a coluna valem também no quadro interno. Nas demais telas vale a
+barra compacta da `FilterBar` (§3.4). A partir de 768px, nada muda. As peças citadas
+são do Tasks e não estão no catálogo.
+
+- **Barra de navegação** ([`barra-navegacao.tsx`](https://github.com/agenciapremium/tasks/blob/main/src/components/portal-cliente/barra-navegacao.tsx)):
+  fixa no pé, 56px mais a área segura do aparelho, superfície `--c-surface` e borda
+  `--c-border`. Até três destinos e "Mais"; o atual leva `aria-current="page"`, texto
+  em `--c-ink` e um traço `--yellow` no topo. Contador em `--alert-solid`, dito também
+  no nome acessível ("Aprovações, 5 aguardando").
+- **Uma barra fixa por vez no pé.** Tela com barra de ação própria (Apresentação,
+  seleção em lote) esconde a de navegação; no Tasks, a raiz leva
+  `data-portal-sem-barra`. O que é fixo no pé desconta a altura da barra
+  (`--portal-nav-h`).
+- **Barra única no alto** ([`barra-topo.tsx`](https://github.com/agenciapremium/tasks/blob/main/src/components/portal-cliente/barra-topo.tsx)): tela em
+  que o conteúdo é o protagonista (Quadro, Apresentação) troca o cabeçalho do portal por
+  uma linha de 56px em `--brand-ink`, igual nos dois temas: voltar ou marca, o nome com
+  uma linha menor de apoio e até três ícones de 44px. O nome abre a lista, quando há uma.
+  No Tasks, a barra leva `data-portal-topo-proprio`, e o cabeçalho da casca some. No
+  quadro interno, o topo do sistema continua, e a linha abaixo dele usa a superfície
+  clara: nunca duas faixas pretas seguidas.
+- **O conteúdo ocupa o que sobra.** A tela cabe em `100dvh` sem rolar a página: só a
+  arte encolhe, ou a coluna do quadro rola por dentro. A coluna toma a largura da tela
+  menos 34px, com encaixe no início, para a vizinha aparecer na borda. Com letra muito
+  grande ou tela muito baixa, a Apresentação rola em vez de cortar.
+- **Decisão na barra do pé:** botões de 46px, o secundário com borda e o principal em
+  `--c-emphasis`. A barra mostra as ações do painel da tela, com a mesma regra, a mesma
+  confirmação e o mesmo rascunho; nunca uma segunda versão delas. O erro do envio
+  aparece acima dos botões, em `role="alert"`.
+- **Orientação de gesto é transitória:** aparece sobre a arte por 2,6s, ao abrir a
+  primeira peça e ao trocar de modo, e não ocupa linha fixa.
+- **Folha de baixo** ([`folha-inferior.tsx`](https://github.com/agenciapremium/tasks/blob/main/src/components/portal-cliente/folha-inferior.tsx)): para
+  menu, filtros e escolhas curtas. Diálogo modal com título, foco preso e devolvido a
+  quem abriu, `Esc` e toque fora; até 85% da altura da tela, `--r-xl` no alto e rodapé
+  fixo opcional. Com movimento reduzido, só fade. Formulário com vários campos continua
+  no `SlideOver` (§4.9).
+- **Folha de filtros** ([`filtros-celular.tsx`](https://github.com/agenciapremium/tasks/blob/main/src/components/layout/filtros-celular.tsx)): recebe a
+  mesma `FilterConfig[]` da `FilterBar`, que fica em `max-md:hidden` ao lado dela. Difere
+  da barra compacta porque as escolhas são **rascunho** até o botão do rodapé: "Ver N
+  peças" quando a tela sabe contar, "Aplicar filtros" quando não.
+  - Na tela: busca aberta, botão "Filtros" com a quantidade ligada e etiquetas que
+    removem cada filtro. No Quadro, as etiquetas dão lugar a uma linha com o que está
+    ligado e "Limpar"; no quadro do portal, a busca e "Filtros" ficam atrás da lupa.
+  - Na folha: escolhidas no topo e seções "Ativos" e "Inativos" como no §3.4, "Limpar"
+    ao lado do nome de cada filtro com escolha e, no rodapé, o "Limpar" que tira todas.
+- **Seletor de largura total** (`SeletorCelular`, em `filtros-celular.tsx`): no lugar de
+  abas que não cabem em 320px (seções do projeto, assuntos, período).
+- **Alvo de toque: 44px**, acima do mínimo geral de 40px (§7), e campo de texto com 16px
+  (menos que isso, o iPhone aproxima a tela ao focar). Exceção: a faixa dos traços de
+  material da Apresentação tem 24px de altura, porque a arte vem logo abaixo e o toque
+  nela marca o ajuste; deslizar a arte troca de material do mesmo jeito.
 
 ---
 
